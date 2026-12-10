@@ -24,6 +24,9 @@ All matches below were evaluated with **100% zero leakage (`Gate 00A–00E == 0.
 | **3-Seat Solo-Farmer** | **FPDou** (alien partner) | 120 (40×3) | — | **+0.200 ± 0.238** | **+0.200** | Solo D/U 60.0% — zero secret-handshake overfitting |
 | **3-Seat Solo-Farmer** | **PerfectDou** (alien partner) | 120 (40×3) | — | **+0.417 ± 0.468** | **+0.417** | Solo D/U 62.5%, LL 45.0% (`+0.30`) |
 
+> **Why is Landlord win rate naturally below 50% in 2-Seat Duplicate play?**
+> In standard **no-bidding** fixed-landlord benchmarks (`DouZero`, `PerfectDou`, `FPDou`), Seat 0 is forced to play Landlord on arbitrary random 17+3 deals regardless of hand strength. Under this ruleset, DouDizhu is **intrinsically Farmer-favored**: self-play equilibrium sits around **42%–45% Landlord WP / 55%–58% Farmer WP** (our own 400-game mirror self-play yields **42.5% LL / 57.5% FM**). Thus, `44%–46%` Landlord WP against strong baselines is already **above equilibrium**—strength should always be judged by paired overall win rate (`> 50%`) and strict zero-sum score (`> 0.000`). By contrast, in **0/1/2/3 bidding** games where only strong hands bid for Landlord, Landlord win rate naturally rises to `65%–75%`.
+
 ### Training Transparency
 - **Stage 1 (Offline Cold-Start)**: 120k games of value-filtered behavior cloning (`CF-MTD`) using public open-source engines (`FPDou`, `PerfectDou`, `AlphaDou`) + internal baseline trajectories.
 - **Stage 2A (Online RL, `It 1 → 10500`, 1.376B micro-steps)**: **100% pure self-play** (`VRPO + Muon + EMAgnet`). Zero external bots were used during online RL; `FPDou`, `PerfectDou`, `DouZero-ADP`, and `AlphaDou` served strictly as blind test-time evaluators.
@@ -80,6 +83,7 @@ player.sync_external_action(opp_action)
 
 - **当前定位**：本次先公开 **Stage 2A (`It 10500`, 13.76 亿微步纯自博弈)** 的纯神经预览版权重，方便社区和第三方独立复现与盲测；**Stage 2B 破壁反哺**与**`HyperDou-Max` 搜索完全体（`v1.0`）** 正在训练与集成中。
 - **零泄漏自证**：内置 `scripts/verify_zero_leak.py`，可在 5 秒内复现对手暗牌及叫分底牌重分 **`Max |logits diff| == 0.00000000`**。
+- **地主胜率天然偏低说明**：在 `DouZero / PerfectDou / FPDou` 标准的**无叫分随机固定地主**复式赛制下，无论牌好坏都强制由固定席位坐庄，游戏天然偏向双农民合作——同等实力自博弈均衡的**地主胜率仅约 `42%–45%`（农民 `55%–58%`，我方 400 局镜像自博弈实测为地主 `42.5%` / 农民 `57.5%`）**。因此地主打出 `44%–46%` 实际已高于自然均衡线，强弱应以复式综合胜率（`> 50%`）与严格零和净分（`> 0.000`）为准（而在 0/1/2/3 叫分赛制下，因好牌才抢庄，地主胜率才会自然升至 `65%–75%`）。
 - **训练披露**：Stage 1 冷启动使用了公开开源引擎离线对局，Stage 2A 在线强化学习全程 **100% 纯自博弈**（零外部对手刷分）。
 
 ## License
