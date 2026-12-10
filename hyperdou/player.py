@@ -37,7 +37,7 @@ class HyperDouNetPlayer:
     def from_pretrained(
         cls,
         repo_id: str = "ysyms/HyperDou",
-        filename: str = "hyperdou_net_v0.5_it10500_bf16.pt",
+        filename: str = "hyperdou_net_v1.0_bf16.pt",
         device: Optional[str | torch.device] = None,
     ) -> "HyperDouNetPlayer":
         from huggingface_hub import hf_hub_download
