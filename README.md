@@ -13,7 +13,6 @@ It ships as two tiers totaling **`55.2 MB`** of weights:
 - **Bit-Exact Zero-Leakage Proof (`Gate 00 == 0.00000000`)**:
   - Physically isolated per-seat temporal KV-caches (`stream_id = ep_id * 4 + seat`) + deterministic per-observation RQMC seeding.
   - Audited across **610 midgame decision points** (reshuffling all unseen opponent/teammate cards at every single step of 20 full games) + bidding bottom-card swaps: **`Max |logits diff| = 0.00000000`, `0` action diffs**.
-- **Playable Browser UI Included**: Run `python scripts/play_web.py` and play directly against `HyperDou-Net v1.0` or `HyperDou-Max v1.0` in your browser!
 
 **Pretrained Weights (Hugging Face)**: [ysyms/HyperDou](https://huggingface.co/ysyms/HyperDou)
 
@@ -86,15 +85,8 @@ Requires Python 3.9+, PyTorch, and Rust (`cargo` + `maturin`):
 ```bash
 git clone https://github.com/ysyms/HyperDou.git
 cd HyperDou
-pip install torch numpy huggingface_hub maturin fastapi uvicorn
+pip install torch numpy huggingface_hub maturin
 maturin develop --release
-```
-
-### Play Against HyperDou v1.0 in Your Browser!
-Automatically downloads `hyperdou_net_v1.0_bf16.pt` (`22.2 MB`) from Hugging Face and opens a clean tabletop UI at `http://127.0.0.1:8766` (toggle **Net / Max**, **Bidding / Pure Play**, click-and-drag card selection, AI Hint, and card counter):
-
-```bash
-python scripts/play_web.py
 ```
 
 ### Verify Bit-Exact Zero Leakage (610 Midgame Steps + Bidding Bottom Swap)
@@ -141,7 +133,6 @@ player.sync_external_action(opp)   # zero-leak sync for opponent/teammate action
 - **`HyperDou-Max v1.0`（`55.2 MB` 完全体搜索，平均 `~38 ms/步`）**：
   - 融合 `Yomi-FTT` 算牌、`4-Head W1-LCB V_ψ`、地主满血 `16×4` `PuB-MMD-DLS` 与 Rust 80MB L3 精确残局（农民默认保持双农协同蓝图 + `<=16` 张必胜绝杀防 `2p-SPARTA` 默契断裂）；
   - 在同牌 1,200 局 AlphaDou 官方叫分赛中将总净胜分从 `+650` 分进一步推高至 **`+766` 分**（对 `RLBid` **`+438 分 / +0.730/局, +3.8σ`**，单搜净涨 `+94` 分！），对 `PerfectDou` 同牌提升至 **`55.2% / +0.387 (+4.0σ)`**。
-- **内置极简浏览器对战台**：编译后执行 `python scripts/play_web.py`，打开 `http://127.0.0.1:8766` 即可亲自体验与 `HyperDou-Net / Max v1.0` 叫分对打！
 - **严格零泄漏自证**：执行 `python scripts/verify_zero_leak.py --max` 可一键复现 **610 个中盘全席位逐决策点暗牌重洗 `Max |logits diff| = 0.00000000`** 与叫分底牌重分零差分。
 
 ## License
